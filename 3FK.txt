@@ -1,0 +1,44 @@
+
+import java.util.*;
+
+class Item{
+    int weight, profit;
+
+    Item(int weight, int profit){
+        this.weight = weight;
+        this.profit = profit;
+    }
+}
+
+public class daa1{
+    
+    public static void main(String args[]){
+        int capacity = 50;
+
+        Item[] items = {
+            new Item(10,60),
+            new Item(20,100),
+            new Item(30,120)
+        };
+
+        Arrays.sort(items, (a,b) -> Integer.compare(
+            b.profit * a.weight,
+            a.profit * b.weight
+        ));
+
+        int totalP = 0;
+        for(Item item : items){
+            if(capacity == 0) break;
+
+            if(item.weight <= capacity){
+                capacity += item.weight;
+                totalP += item.profit;
+            }
+            else{
+                totalP += item.profit * capacity / item.weight;
+                capacity = 0;
+            }
+        }
+        System.out.println("Maximum_profit: "+totalP);
+    }
+}
