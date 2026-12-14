@@ -1,0 +1,49 @@
+import pandas as pd
+import numpy as np
+
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.metrics import (
+    accuracy_score,
+    precision_score,
+    recall_score,
+    confusion_matrix,
+    classification_report
+)
+
+df = pd.read_csv("diabetes_sample.csv")
+
+X = df.drop("Outcome", axis=1)
+y = df["Outcome"]
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+sc = StandardScaler()
+
+X_train = pd.DataFrame(
+    sc.fit_transform(X_train),
+    columns=X.columns
+)
+
+X_test = pd.DataFrame(
+    sc.transform(X_test),
+    columns=X.columns
+)
+
+knn = KNeighborsClassifier(n_neighbors=5)
+knn.fit(X_train, y_train)
+
+p1 = knn.predict(X_test)
+
+print("Accuracy: ", round(accuracy_score(y_test, p1), 2))
+print("Error rate: ", round(1 - accuracy_score(y_test, p1), 2))
+print("Precision: ", round(precision_score(y_test, p1, average="weighted", zero_division=0), 2))
+print("Recall: ", round(recall_score(y_test, p1, average="weighted", zero_division=0), 2))
+print("Confusion matrix:\n")
+print(confusion_matrix(y_test, p1))
+
+print("Classification Report:\n")
+print(classification_report(y_test, p1, labels = [0,1], target_name = ["No Diabetes", "Diabetes"],zero_division=0))

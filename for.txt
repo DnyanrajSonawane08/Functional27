@@ -1,0 +1,16 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+f f(x): return (x+3)**2
+def df(x): return 2 * (x+3)
+x = 2
+lr = 0.1
+iterations = 50
+for i in range(iterations):
+    x = x - lr * df(x)
+print("Local minimum X: ", round(x,4))
+print("minimum y: ", round(f(x),4))
+x_values = range(-8,5)
+y_values = [f(i) for i in x_values]
+plt.plot(x_values, y_values)
+plt.scatter(x, f(x), color='red')
+plt.grid()
